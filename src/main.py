@@ -110,17 +110,20 @@ async def query_endpoint(request: QueryRequest):
             yield {"event": "done", "data": "[DONE]"}
 
         except Exception as e:
-            # Never expose stack traces — return structured error event
+            import traceback
+            print("FULL ERROR:", traceback.format_exc())
             yield {
                 "event": "error",
                 "data": json.dumps({
                     "type": "error",
-                    "message": "An internal error occurred. Please try again.",
+                    "message": str(e),
                 })
             }
             yield {"event": "done", "data": "[DONE]"}
 
     return EventSourceResponse(event_stream())
+
+
 
 
 # ---------------------------------------------------------------------------
