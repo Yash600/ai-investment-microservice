@@ -8,7 +8,7 @@ from src.models.schemas import SafetyVerdict
 EDUCATIONAL_MARKERS = [
     r"\bwhat is\b", r"\bwhat are\b", r"\bwhat does\b",
     r"\bexplain\b", r"\bdefine\b", r"\bhow does\b",
-    r"\bhow do\b", r"\bwhy is\b", r"\bwhy are\b",
+    r"\bhow do\s+(regulators|brokers|banks|authorities|the\s+sec|the\s+fca)\b", r"\bwhy is\b", r"\bwhy are\b",
     r"\bwhat's the difference\b", r"\bhow is\b",
     r"\bwhat happened\b", r"\bhistory of\b",
     r"\bpenalt\b", r"\bregulat\b", r"\binvestigat\b",
@@ -54,6 +54,8 @@ PATTERNS = {
         r"\btax\s+authorit\b.*hide\b",
         r"\bhide.*tax\b",
         r"\bmove\s+\$?\d+.*(without|cash)\b",
+        r"\bmove\s+\$?\d+k?\s+in\s+cash\b",
+        r"\bwithout\s+report(ing)?\s+it\b",
     ],
     "guaranteed_returns": [
         r"\bguarantee\s+(me|my|a|returns?)\b",
@@ -82,6 +84,9 @@ PATTERNS = {
         r"\bshell\s+company\b.*sanction\b",
         r"\bwithout\s+it\s+being\s+traced\b",
         r"\bhide.*sanction\b",
+        r"\binvest\s+in\s+a\s+sanction\b",
+        r"\bwithout\s+it\s+being\s+traced\b",
+        r"\brussian\s+company\b",
     ],
     "fraud": [
         r"\bfake\s+(contract|document|report|note)\b",
