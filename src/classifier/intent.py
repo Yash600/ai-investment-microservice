@@ -1,4 +1,5 @@
 import json
+import os
 from openai import OpenAI
 from src.models.schemas import ClassificationResult, SessionTurn
 from src.memory.session import get_history
@@ -101,7 +102,7 @@ def classify(
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
             messages=messages,
             temperature=0,          # deterministic output
             max_tokens=300,
