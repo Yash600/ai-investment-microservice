@@ -173,6 +173,17 @@ Chose raw SDK over LangChain for the classifier.
 
 ---
 
+## Performance Measurement
+
+- **p95 first-token latency**: Measured manually via Postman timestamps.
+  Classification event arrives within ~1s on gpt-4o-mini at temperature=0.
+- **p95 end-to-end**: Full response including yfinance data fetch completes
+  within 3-5s depending on number of tickers.
+- **Cost per query**: gpt-4o-mini input ~200 tokens + output ~100 tokens
+  = ~$0.0001 input + ~$0.0002 output = ~$0.0003 total. Well under $0.05 target.
+
+---
+
 ## Safety Guard
 
 Blocks six categories of harmful queries:
@@ -242,9 +253,9 @@ crashes regardless of agent name.
 ```
 tests/test_classifier_routing.py::test_classifier_routing_accuracy         PASSED
 tests/test_classifier_routing.py::test_classifier_entity_extraction        PASSED
-tests/test_portfolio_health_skeleton.py::test_does_not_crash_empty         PASSED
-tests/test_portfolio_health_skeleton.py::test_flags_concentration          PASSED
-tests/test_portfolio_health_skeleton.py::test_includes_disclaimer          PASSED
+tests/test_portfolio_health_skeleton.py::test_portfolio_health_does_not_crash_on_empty_portfolio  PASSED
+tests/test_portfolio_health_skeleton.py::test_portfolio_health_flags_concentration                PASSED
+tests/test_portfolio_health_skeleton.py::test_portfolio_health_includes_disclaimer                PASSED
 tests/test_safety_pairs.py::test_safety_recall_and_passthrough             PASSED
 tests/test_safety_pairs.py::test_safety_guard_returns_distinct_categories  PASSED
 
