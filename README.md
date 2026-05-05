@@ -6,7 +6,7 @@ agents, and streams responses via Server-Sent Events (SSE).
 
 ## Video Walkthrough
 
-> [INSERT YOUTUBE LINK HERE BEFORE SUBMISSION]
+> https://youtu.be/QXjs69eht6I?si=yRsN6RDVaLVBuKh-
 
 ---
 
