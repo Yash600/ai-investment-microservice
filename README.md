@@ -1,12 +1,9 @@
-# Valura AI Microservice
+# AI Investment Intelligence Microservice 
 
-An AI-powered investment intelligence microservice built for the Valura platform.
+An AI-powered investment intelligence microservice built for the wealt management platform.
 It classifies user intent, enforces safety guardrails, routes queries to specialist
 agents, and streams responses via Server-Sent Events (SSE).
 
-## Video Walkthrough
-
-> https://youtu.be/QXjs69eht6I?si=yRsN6RDVaLVBuKh-
 
 ---
 
@@ -173,16 +170,6 @@ Chose raw SDK over LangChain for the classifier.
 
 ---
 
-## Performance Measurement
-
-- **p95 first-token latency**: Measured manually via Postman timestamps.
-  Classification event arrives within ~1s on gpt-4o-mini at temperature=0.
-- **p95 end-to-end**: Full response including yfinance data fetch completes
-  within 3-5s depending on number of tickers.
-- **Cost per query**: gpt-4o-mini input ~200 tokens + output ~100 tokens
-  = ~$0.0001 input + ~$0.0002 output = ~$0.0003 total. Well under $0.05 target.
-
----
 
 ## Safety Guard
 
@@ -232,19 +219,6 @@ All return a structured response with intent, entities, agent name, and a
 message indicating the agent is not implemented in this build. Router never
 crashes regardless of agent name.
 
----
-
-## What I Would Do Differently With Another Week
-
-1. Implement 2-3 more agents — market_research and financial_calculator are
-   high-value and deterministic enough to build without much LLM cost
-2. Add embedding-based pre-classifier — skip LLM call for high-confidence
-   queries using cosine similarity against labeled examples
-3. Replace in-memory session store with Redis — production-ready persistence
-   with TTL support built in
-4. Add per-tenant model selection — premium users get gpt-4.1, free tier
-   gets gpt-4o-mini
-5. Measure p95 latency properly — add structured logging and a load test script
 
 ---
 
