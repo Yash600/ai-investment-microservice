@@ -12,6 +12,8 @@ httpx>=0.27.0              # async HTTP client + TestClient
 # --- Validation ---
 pydantic>=2.7.0
 
+yfinance>=0.2.40
+
 # --- LLM ---
 openai>=1.30.0             # OpenAI Python SDK — structured outputs, streaming
 
